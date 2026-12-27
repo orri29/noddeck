@@ -6,6 +6,8 @@ Un petit écran de bureau pour celles et ceux qui travaillent avec plusieurs ses
 est une touche. On voit d'un coup d'œil laquelle travaille, laquelle a terminé et laquelle attend une réponse. Quand Claude
 demande une autorisation, il suffit d'un appui.
 
+**[Fichiers d'impression 3D sur MakerWorld](https://makerworld.com/fr/models/3939095-noddeck-diy-esp32-touch-deck-for-claude-code)** · **[Installer le logiciel depuis le navigateur](https://orri29.github.io/noddeck/)**
+
 <p>
 <img src="docs/pictures/sessions.png" width="32%" alt="Les sessions sous forme de touches">
 <img src="docs/pictures/permission.png" width="32%" alt="Une commande avec Oui et Non">
@@ -30,7 +32,7 @@ Fonctionne avec Claude Code. NodDeck est un projet personnel, sans lien avec Ant
 | Écran | Guition **ESP32-4848S040**, 4 pouces, 480 x 480, la version **sans** le boîtier de relais à l'arrière. Vendu sous le nom ESP32-4848S040C_I, par exemple [sur AliExpress](https://www.aliexpress.com/item/1005013611434494.html) |
 | Câble | Câble USB-C qui transmet les données, pas seulement le courant |
 | Ordinateur | Mac avec Claude Code 2.1.335 ou plus récent. Windows et Linux ne sont pas pris en charge |
-| Boîtier | Impression 3D, trois pièces, sans supports, environ 150 g de PLA. Les fichiers seront sur MakerWorld, lien à venir |
+| Boîtier | Impression 3D, trois pièces, sans supports, environ 150 g de PLA. [Fichiers d'impression sur MakerWorld](https://makerworld.com/fr/models/3939095-noddeck-diy-esp32-touch-deck-for-claude-code) |
 
 La version avec boîtier de relais n'entre pas dans ce boîtier.
 
@@ -107,4 +109,4 @@ Les commentaires et les noms du firmware sont en partie en allemand.
 
 ## Licence
 
-Code : [MIT](LICENSE). Travaux de tiers : [THIRD_PARTY.md](THIRD_PARTY.md). Le modèle 3D a sa propre licence sur MakerWorld.
+Code : [MIT](LICENSE). Travaux de tiers : [THIRD_PARTY.md](THIRD_PARTY.md). Le modèle 3D a sa propre licence sur [MakerWorld](https://makerworld.com/fr/models/3939095-noddeck-diy-esp32-touch-deck-for-claude-code).

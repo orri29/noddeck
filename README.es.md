@@ -6,6 +6,8 @@ Una pequeña pantalla de escritorio para quienes trabajan con varias sesiones de
 tecla. De un vistazo se ve cuál está trabajando, cuál ha terminado y cuál necesita una respuesta. Cuando Claude pide permiso,
 basta con un toque.
 
+**[Archivos de impresión 3D en MakerWorld](https://makerworld.com/es/models/3939095-noddeck-diy-esp32-touch-deck-for-claude-code)** · **[Instalar el software desde el navegador](https://orri29.github.io/noddeck/)**
+
 <p>
 <img src="docs/pictures/sessions.png" width="32%" alt="Sesiones como teclas">
 <img src="docs/pictures/permission.png" width="32%" alt="Un comando con Sí y No">
@@ -30,7 +32,7 @@ Funciona con Claude Code. NodDeck es un proyecto personal, sin relación con Ant
 | Pantalla | Guition **ESP32-4848S040**, 4 pulgadas, 480 x 480, la versión **sin** la caja de relés en la parte trasera. Se vende como ESP32-4848S040C_I, por ejemplo [en AliExpress](https://www.aliexpress.com/item/1005013611434494.html) |
 | Cable | Cable USB-C que transmita datos, no solo corriente |
 | Ordenador | Mac con Claude Code 2.1.335 o más reciente. Windows y Linux no son compatibles |
-| Carcasa | Impresión 3D, tres piezas, sin soportes, unos 150 g de PLA. Los archivos estarán en MakerWorld, enlace próximamente |
+| Carcasa | Impresión 3D, tres piezas, sin soportes, unos 150 g de PLA. [Archivos de impresión en MakerWorld](https://makerworld.com/es/models/3939095-noddeck-diy-esp32-touch-deck-for-claude-code) |
 
 La versión con caja de relés no cabe en la carcasa.
 
@@ -107,4 +109,4 @@ Los comentarios y nombres del firmware están en parte en alemán.
 ## Licencia
 
 Código: [MIT](LICENSE). Trabajos de terceros: [THIRD_PARTY.md](THIRD_PARTY.md). El modelo 3D tiene su propia licencia en
-MakerWorld.
+[MakerWorld](https://makerworld.com/es/models/3939095-noddeck-diy-esp32-touch-deck-for-claude-code).

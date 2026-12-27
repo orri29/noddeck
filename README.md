@@ -6,6 +6,8 @@ A small desk display for people who work with several Claude Code sessions at on
 You see at a glance which one is working, which one is done and which one needs you. When Claude asks for
 permission, you nod it through with one tap.
 
+**[3D print files on MakerWorld](https://makerworld.com/en/models/3939095-noddeck-diy-esp32-touch-deck-for-claude-code)** · **[Install the software from your browser](https://orri29.github.io/noddeck/)**
+
 <p>
 <img src="docs/pictures/sessions.png" width="32%" alt="Sessions as keys">
 <img src="docs/pictures/permission.png" width="32%" alt="A command with Yes and No">
@@ -30,7 +32,7 @@ Works with Claude Code. NodDeck is a private hobby project, not affiliated with 
 | Display | Guition **ESP32-4848S040**, 4 inch, 480 x 480, the version **without** the relay box on the back. Sold as ESP32-4848S040C_I, for example [on AliExpress](https://www.aliexpress.com/item/1005013611434494.html) |
 | Cable | USB-C cable that carries data, not only power |
 | Computer | Mac with Claude Code 2.1.335 or newer. Windows and Linux are not supported |
-| Case | 3D printed, three parts, no supports, about 150 g of PLA. The files will be on MakerWorld, link follows |
+| Case | 3D printed, three parts, no supports, about 150 g of PLA. [Print files on MakerWorld](https://makerworld.com/en/models/3939095-noddeck-diy-esp32-touch-deck-for-claude-code) |
 
 The case does not fit the version with the relay box.
 
@@ -106,4 +108,4 @@ Comments and names in the firmware are partly German.
 
 ## Licence
 
-Code: [MIT](LICENSE). Work by others: [THIRD_PARTY.md](THIRD_PARTY.md). The 3D model has its own licence on MakerWorld.
+Code: [MIT](LICENSE). Work by others: [THIRD_PARTY.md](THIRD_PARTY.md). The 3D model has its own licence on [MakerWorld](https://makerworld.com/en/models/3939095-noddeck-diy-esp32-touch-deck-for-claude-code).

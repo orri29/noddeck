@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install NodDeck</title>
+<meta name="description" content="Put the NodDeck software on a Guition ESP32-4848S040 display, right from the browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2343ce81'/%3E%3Cpath d='m9 17 5 5 9-11' fill='none' stroke='%23062b17' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Barlow; src: url(Barlow-Medium.ttf); font-weight: 500; font-display: swap; }
+@font-face { font-family: Barlow; src: url(Barlow-SemiBold.ttf); font-weight: 600; font-display: swap; }
+:root { color-scheme: dark; --bg: #07080c; --panel: #11141b; --line: #2a2f3b; --ink: #f4f6fa; --soft: #aab1c0; --yes: #43ce81; --ask: #ff5c50; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 500 17px/1.55 Barlow, system-ui, sans-serif; }
+a { color: #9dbcff; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 max(20px, 4vw); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; }
+header strong { font-size: 22px; font-weight: 600; }
+select { min-height: 44px; padding: 0 12px; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid #596073; border-radius: 10px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(16px, 4vw, 56px) clamp(40px, 6vw, 80px); }
+h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.05; font-weight: 600; margin: 0 0 18px; text-wrap: balance; }
+h2 { font-size: 28px; line-height: 1.15; font-weight: 600; margin: 0 0 20px; }
+h3 { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 6px; }
+p { margin: 0 0 14px; max-width: 62ch; }
+.soft { color: var(--soft); font-size: 16px; }
+.device { justify-self: center; width: min(100%, 400px); padding: 22px 22px 84px; background: linear-gradient(#34373d, #232529); border-radius: 26px; box-shadow: 0 30px 60px #0009, inset 0 1px 0 #ffffff24; }
+.device img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.go { min-height: 56px; padding: 0 30px; font: 600 20px/1 Barlow, system-ui, sans-serif; color: #04200f; background: var(--yes); border: 0; border-radius: 14px; cursor: pointer; }
+.go:hover { background: #5adf96; }
+:focus-visible { outline: 3px solid #9dbcff; outline-offset: 3px; }
+.note { padding: 14px 16px; background: #2b1413; border: 1px solid var(--ask); border-radius: 12px; }
+esp-web-install-button { display: block; margin: 22px 0 14px; }
+section { border-top: 1px solid var(--line); padding-block: clamp(32px, 5vw, 60px); }
+ol { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+ol p { color: var(--soft); margin: 0; }
+footer { border-top: 1px solid var(--line); padding-block: 24px 40px; color: var(--soft); font-size: 15px; }
+@media (max-width: 760px) { .hero, ol { grid-template-columns: minmax(0, 1fr); } .device { width: min(100%, 320px); padding: 16px 16px 60px; } .go { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <strong>NodDeck</strong>
+    <select id="language" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option></select>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1 data-t="title">Put NodDeck on your display</h1>
+        <p data-t="intro">Plug the display into your computer, press the button and choose its port in the list. It takes about two minutes. Leave the cable in until it says it is done.</p>
+        <esp-web-install-button manifest="firmware/manifest.json">
+          <button slot="activate" class="go" data-t="button">Install NodDeck</button>
+          <p slot="unsupported" class="note" data-t="unsupported">This browser cannot talk to the display. Please open this page in Chrome or Edge on a computer.</p>
+          <p slot="not-allowed" class="note" data-t="insecure">Installing only works over a secure address (https).</p>
+        </esp-web-install-button>
+        <p class="soft" data-t="fits">Only for the Guition ESP32-4848S040, 4 inch, 480 x 480. This replaces the software that came with the display.</p>
+      </div>
+      <div class="device"><img src="pictures/sessions.png" width="480" height="480" alt="NodDeck with four Claude Code sessions, one of them has a question"></div>
+    </div>
+    <section>
+      <h2 data-t="next">Then set up your Mac</h2>
+      <ol>
+        <li><h3 data-t="s1">Install the program</h3><p data-t="p1">Download the project as a ZIP file, unpack it and run sh install.sh in the Terminal.</p></li>
+        <li><h3 data-t="s2">Choose your keys</h3><p data-t="p2">Run sh install.sh settings and drag your apps onto the keys.</p></li>
+        <li><h3 data-t="s3">Start a session</h3><p data-t="p3">Every new Claude Code session appears on the display by itself.</p></li>
+      </ol>
+      <p><a id="guide" href="https://github.com/orri29/noddeck#readme" data-t="guide">Full instructions and source code on GitHub</a></p>
+    </section>
+  </main>
+  <footer data-t="footer">Works with Claude Code. A private hobby project, not affiliated with or endorsed by Anthropic.</footer>
+</div>
+<script type="module" src="flash/install-button.js"></script>
+<script>
+{
+  const texts = {
+    de: {
+      title: "NodDeck auf dein Display spielen",
+      intro: "Display am Computer anstecken, auf den Knopf drücken und in der Liste den Anschluss auswählen. Das dauert etwa zwei Minuten. Das Kabel stecken lassen, bis die Seite fertig meldet.",
+      button: "NodDeck installieren",
+      unsupported: "Dieser Browser kann nicht mit dem Display sprechen. Bitte öffne die Seite am Computer in Chrome oder Edge.",
+      insecure: "Das Installieren geht nur über eine sichere Adresse (https).",
+      fits: "Nur für das Guition ESP32-4848S040, 4 Zoll, 480 x 480. Die Software, mit der das Display geliefert wurde, wird ersetzt.",
+      next: "Danach den Mac einrichten",
+      s1: "Programm installieren", p1: "Das Projekt als ZIP-Datei laden, entpacken und im Terminal sh install.sh ausführen.",
+      s2: "Tasten belegen", p2: "Im Terminal sh install.sh settings ausführen und Apps auf die Tasten ziehen.",
+      s3: "Sitzung starten", p3: "Jede neue Claude-Code-Sitzung erscheint von selbst auf dem Display.",
+      guide: "Ausführliche Anleitung und Quellcode auf GitHub",
+      footer: "Funktioniert mit Claude Code. Ein privates Hobbyprojekt ohne Verbindung zu Anthropic.",
+    },
+    fr: {
+      title: "Installer NodDeck sur votre écran",
+      intro: "Branchez l'écran à votre ordinateur, appuyez sur le bouton et choisissez son port dans la liste. Cela prend environ deux minutes. Laissez le câble branché jusqu'à la fin.",
+      button: "Installer NodDeck",
+      unsupported: "Ce navigateur ne peut pas communiquer avec l'écran. Ouvrez cette page dans Chrome ou Edge sur un ordinateur.",
+      insecure: "L'installation ne fonctionne qu'avec une adresse sécurisée (https).",
+      fits: "Uniquement pour le Guition ESP32-4848S040, 4 pouces, 480 x 480. Le logiciel d'origine de l'écran est remplacé.",
+      next: "Configurez ensuite votre Mac",
+      s1: "Installer le programme", p1: "Téléchargez le projet au format ZIP, décompressez-le et lancez sh install.sh dans le Terminal.",
+      s2: "Choisir vos touches", p2: "Lancez sh install.sh settings et glissez vos apps sur les touches.",
+      s3: "Démarrer une session", p3: "Chaque nouvelle session Claude Code apparaît toute seule sur l'écran.",
+      guide: "Instructions complètes et code source sur GitHub",
+      footer: "Fonctionne avec Claude Code. Projet personnel, sans lien avec Anthropic et non approuvé par Anthropic.",
+    },
+    es: {
+      title: "Instala NodDeck en tu pantalla",
+      intro: "Conecta la pantalla al ordenador, pulsa el botón y elige su puerto en la lista. Tarda unos dos minutos. Deja el cable conectado hasta que termine.",
+      button: "Instalar NodDeck",
+      unsupported: "Este navegador no puede comunicarse con la pantalla. Abre esta página en Chrome o Edge en un ordenador.",
+      insecure: "La instalación solo funciona con una dirección segura (https).",
+      fits: "Solo para la Guition ESP32-4848S040, 4 pulgadas, 480 x 480. El software original de la pantalla se reemplaza.",
+      next: "Después configura tu Mac",
+      s1: "Instalar el programa", p1: "Descarga el proyecto como archivo ZIP, descomprímelo y ejecuta sh install.sh en el Terminal.",
+      s2: "Elegir tus teclas", p2: "Ejecuta sh install.sh settings y arrastra tus apps a las teclas.",
+      s3: "Iniciar una sesión", p3: "Cada nueva sesión de Claude Code aparece sola en la pantalla.",
+      guide: "Instrucciones completas y código fuente en GitHub",
+      footer: "Funciona con Claude Code. Proyecto personal, sin relación con Anthropic ni respaldo de Anthropic.",
+    },
+  };
+  const fields = [...document.querySelectorAll("[data-t]")];
+  texts.en = Object.fromEntries(fields.map(e => [e.dataset.t, e.textContent]));
+  const choice = document.getElementById("language");
+  const show = language => {
+    choice.value = document.documentElement.lang = language;
+    for (const e of fields) e.textContent = texts[language][e.dataset.t];
+    document.getElementById("guide").href = "https://github.com/orri29/noddeck/blob/main/README" + (language === "en" ? "" : "." + language) + ".md";
+  };
+  choice.addEventListener("change", () => show(choice.value));
+  show((navigator.languages || []).map(l => l.slice(0, 2)).find(l => texts[l]) || "en");
+}
+</script>
+</body>
+</html>

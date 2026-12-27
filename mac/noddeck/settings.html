@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodDeck keys</title>
+<style>
+:root { color-scheme: dark; --bg: #0b0c10; --panel: #14161d; --line: #2a2d37; --text: #f5f6fa; --soft: #a3a9b8;
+  --blue: #5c8cff; --green: #46cd82; --red: #ff7a75; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 940px; margin: 0 auto; padding: 32px 20px 64px; }
+header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0; }
+h2 { font-size: 19px; margin: 0 0 16px; }
+#link { color: var(--soft); }
+#link.on { color: var(--green); }
+.columns { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 32px; align-items: start; }
+#deck { background: #050609; border: 10px solid #1d1f27; border-radius: 24px; padding: 14px; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.key { aspect-ratio: 148 / 129; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; color: var(--text); font: inherit;
+  font-size: 14px; padding: 6px; cursor: pointer; min-width: 0; }
+.key canvas { width: 58%; max-width: 88px; }
+.key span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.key.empty { background: none; border-style: dashed; color: var(--soft); }
+.key[aria-pressed=true] { outline: 3px solid var(--blue); outline-offset: 1px; }
+.key.over { border-color: var(--green); }
+#pages { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+#pages button { min-width: 44px; justify-content: center; padding: 8px 12px; }
+#pages button[aria-current=true] { background: var(--blue); border-color: var(--blue); color: #08101f; font-weight: 600; }
+#pages button.over { border-color: var(--green); }
+#pages button:disabled { opacity: .4; cursor: default; }
+#pages #drop { margin-left: auto; }
+#dock { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 16px; padding: 8px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 16px; }
+#dock button { width: 48px; height: 48px; min-height: 0; padding: 2px; background: none; border-color: transparent; cursor: grab; }
+#dock button:hover { background: #252935; }
+#dock canvas { width: 100%; pointer-events: none; }
+.tip { color: var(--soft); font-size: 14px; margin: 12px 0 0; }
+form { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+label { display: block; margin: 0 0 16px; }
+label > span, legend { display: block; color: var(--soft); font-size: 14px; margin-bottom: 4px; padding: 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+input:not([type=checkbox]):not([type=file]), select { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; color: var(--text);
+  background: #0e1016; border: 1px solid #454a59; border-radius: 10px; }
+select { appearance: none; padding-right: 40px; background: #0e1016 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a3a9b8' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.checks { display: grid; gap: 4px; max-height: 300px; overflow-y: auto; }
+.checks label { display: flex; gap: 10px; align-items: center; margin: 0; min-height: 36px; }
+.icon { display: flex; gap: 12px; align-items: center; }
+.icon .row { flex: 1; min-width: 0; }
+.icon .file { margin: 0; }
+.icon canvas { width: 64px; height: 64px; flex: none; }
+.icon input#emoji { width: 90px; }
+button, .file { min-height: 44px; padding: 8px 16px; font: inherit; color: var(--text); background: #252935;
+  border: 1px solid #454a59; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; }
+.file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.file:focus-within, :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.main { background: var(--blue); border-color: var(--blue); color: #08101f; font-weight: 600; }
+#say { min-height: 24px; margin: 16px 0 0; }
+#say.bad { color: var(--red); } #say.good { color: var(--green); }
+[hidden] { display: none !important; }
+@media (max-width: 760px) { .columns { grid-template-columns: minmax(0, 1fr); } main { padding-top: 20px; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Your keys</h1><span id="link" role="status"></span></header>
+  <div class="columns">
+    <div>
+      <div id="pages" role="group" aria-label="Pages of keys"></div>
+      <div id="deck"></div>
+      <div id="dock" role="group" aria-label="Apps from your Dock" hidden></div>
+      <p class="tip"><span id="docktip" hidden>Drag an app from your Dock above onto a key, or click it to use the next free key.
+        Apps from the Finder work too. </span>Click a key to change it. Drag a key onto another one to swap them,
+        or hold it over a page number to take it there.</p>
+    </div>
+    <form id="form" hidden>
+      <h2 id="which"></h2>
+      <label><span>What should it do?</span>
+        <select id="type">
+          <option value="app">Open an app</option>
+          <option value="url">Open a website</option>
+          <option value="shortcut">Run a shortcut</option>
+          <option value="media">Control music</option>
+          <option value="keys">Press several keys at once</option>
+        </select></label>
+      <label data-for="app"><span>App</span><select id="app"></select></label>
+      <label data-for="url"><span>Address</span><input id="url" type="text" inputmode="url" placeholder="https://" autocomplete="off"></label>
+      <label data-for="shortcut"><span>Name in the Shortcuts app</span><input id="shortcut" autocomplete="off"></label>
+      <label data-for="media"><span>Command</span>
+        <select id="media">
+          <option value="Spotify:playpause">Spotify: play or pause</option>
+          <option value="Spotify:next track">Spotify: next track</option>
+          <option value="Spotify:previous track">Spotify: previous track</option>
+          <option value="Music:playpause">Apple Music: play or pause</option>
+          <option value="Music:next track">Apple Music: next track</option>
+          <option value="Music:previous track">Apple Music: previous track</option>
+        </select></label>
+      <fieldset data-for="keys"><legend>Keys</legend><div class="checks" id="keys"></div></fieldset>
+      <label><span>Name on the display</span><input id="name" maxlength="20" autocomplete="off"></label>
+      <fieldset><legend>Icon</legend>
+        <div class="icon">
+          <canvas id="preview" width="88" height="88" hidden></canvas>
+          <div class="row">
+          <button type="button" id="appicon" data-for="app">Icon of the app</button>
+          <label class="file">Choose a picture<input type="file" id="picture" accept="image/*"></label>
+          <input id="emoji" placeholder="Emoji" aria-label="Emoji or letter as icon" maxlength="8" autocomplete="off">
+          </div>
+        </div></fieldset>
+      <div class="row"><button class="main" type="submit">Save key</button><button type="button" id="clear">Empty this key</button></div>
+      <p id="say" role="status"></p>
+    </form>
+  </div>
+</main>
+<script>
+const SIZE = 88, $ = id => document.getElementById(id);
+const token = location.hash.slice(1) || sessionStorage.getItem("token") || "";
+sessionStorage.setItem("token", token);
+history.replaceState(null, "", location.pathname);   // do not leave the token in the address bar
+let version = "", keys = Array(9).fill(null), page = 0, apps = [], dock = [], current = -1, drawn = null, touchedName = false, turn = 0;
+let queue = Promise.resolve();   // every change waits for the one before, also when they come quickly
+let moves = 0;   // counts whenever keys change their places
+const DRAG = "application/x-deck-key", APP = "application/x-deck-app";   // own types, so nothing else is mistaken for them
+const PER_PAGE = 9, MAX_PAGES = 2;   // same numbers in config.py and main.cpp
+const COLORS = ["#1f4fd8", "#a81c2c", "#1b7a3a", "#7a34c9", "#c2570c", "#0a8290", "#c72c82", "#7a6a08", "#6e4630"];
+
+async function api(path, body) {
+  let r;
+  try {
+    r = await fetch(path, { method: body ? "POST" : "GET", headers: { "X-Deck-Token": token }, body: body && JSON.stringify(body) });
+  } catch { throw new Error("NodDeck is not running on this Mac"); }
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "That did not work");
+  return r;
+}
+const json = async (path, body) => (await api(path, body)).json();
+
+function say(text, kind = "") { $("say").textContent = text; $("say").className = kind; }
+function fail(text) { if ($("form").hidden) edit(page * PER_PAGE, text, "bad"); else say(text, "bad"); }   // the message stands in the form
+
+// ---- Icons: always 88 x 88 pixels, the size the display draws
+
+function blank() { const c = document.createElement("canvas"); c.width = c.height = SIZE; return c; }
+
+async function stored(id) {   // two bytes color per pixel, then one byte alpha per pixel
+  const d = new Uint8Array(await (await api("/api/icon?id=" + id)).arrayBuffer()), c = blank(), x = c.getContext("2d");
+  const p = x.createImageData(SIZE, SIZE), n = SIZE * SIZE;
+  for (let i = 0; i < n; i++) {
+    const v = d[2 * i] | d[2 * i + 1] << 8;
+    p.data.set([(v >> 11) * 255 / 31, (v >> 5 & 63) * 255 / 63, (v & 31) * 255 / 31, d[2 * n + i]], 4 * i);
+  }
+  x.putImageData(p, 0, 0);
+  return c;
+}
+
+function tile(c, color) {
+  const x = c.getContext("2d");
+  x.beginPath(); x.roundRect(8, 8, 72, 72, 16); x.fillStyle = color; x.fill();
+  return x;
+}
+
+function sign(text) {   // emoji or first letter
+  const c = blank(), emoji = /\p{Extended_Pictographic}/u.test(text);
+  const x = tile(c, emoji ? "#252935" : COLORS[(text.codePointAt(0) || 0) % 9]);
+  x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "alphabetic";
+  x.font = `600 ${emoji ? 44 : [...text].length > 1 ? 32 : 44}px system-ui`;
+  const m = x.measureText(text);
+  x.fillText(text, 44, 44 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2, 66);
+  return c;
+}
+
+async function picture(blob, whole) {
+  const b = await createImageBitmap(blob), c = blank(), x = c.getContext("2d");
+  x.imageSmoothingQuality = "high";
+  if (!whole) { x.beginPath(); x.roundRect(8, 8, 72, 72, 16); x.clip(); }
+  const box = whole ? SIZE : 72, f = (whole ? Math.min : Math.max)(box / b.width, box / b.height);
+  x.drawImage(b, (SIZE - b.width * f) / 2, (SIZE - b.height * f) / 2, b.width * f, b.height * f);
+  return c;
+}
+
+function preview(c) {
+  drawn = c;
+  const x = $("preview").getContext("2d");
+  x.clearRect(0, 0, SIZE, SIZE);
+  if (c) x.drawImage(c, 0, 0);
+  $("preview").hidden = !c;
+}
+
+async function upload(c) {
+  const d = c.getContext("2d").getImageData(0, 0, SIZE, SIZE).data;
+  let s = "";
+  for (let i = 0; i < d.length; i += 4096) s += String.fromCharCode(...d.subarray(i, i + 4096));
+  return (await json("/api/icon", { rgba: btoa(s) })).id;
+}
+
+// ---- Pages and keys
+
+// Runs one change after the other. at = true: the change means a certain key. If keys have moved in the
+// meantime, that would be the wrong one now.
+function change(job, at = true) {
+  const seen = moves;
+  return queue = queue.then(async () => {
+    if (at && seen !== moves) return fail("The keys were still moving, please try that again");
+    try { await job(); } catch (e) { fail(e.message); }
+  });
+}
+
+const count = list => list.filter(Boolean).length;
+const short = name => [...name].slice(0, 20).join("").trim();
+const without = n => renumber(keys, k => k <= n * PER_PAGE ? k : k <= (n + 1) * PER_PAGE ? 0 : k - PER_PAGE)
+  .filter((_, i) => Math.floor(i / PER_PAGE) !== n);
+
+const pages = () => keys.length / PER_PAGE;
+const label = i => pages() > 1 ? `Page ${Math.floor(i / PER_PAGE) + 1}, key ${i % PER_PAGE + 1}` : `Key ${i + 1}`;
+
+// Keys that press other keys hold their numbers. to() gives the new number, 0 = that key is gone.
+function renumber(list, to) {
+  return list.map(k => {
+    if (k?.action.type !== "keys") return k;
+    const value = k.action.value.map(to).filter(Boolean);
+    return value.length ? { ...k, action: { type: "keys", value } } : null;
+  });
+}
+
+function turnTo(n) {
+  page = n;
+  if (Math.floor(current / PER_PAGE) !== n) { current = -1; $("form").hidden = true; }
+  draw();
+}
+
+function drawPages() {
+  const button = (text, name, click) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = text; b.setAttribute("aria-label", name); b.title = name; b.onclick = click;
+    return b;
+  };
+  const tabs = Array.from({ length: pages() }, (_, n) => {
+    const b = button(n + 1, `Page ${n + 1}`, () => turnTo(n));
+    let wait;
+    b.setAttribute("aria-current", n === page);
+    b.ondragenter = b.ondragover = e => {   // hold a key or an app here: the page opens
+      e.preventDefault(); b.classList.add("over");
+      wait ??= setTimeout(() => { if (n !== page) { page = n; draw(); } }, 450);
+    };
+    b.ondragleave = b.ondrop = () => { clearTimeout(wait); wait = undefined; b.classList.remove("over"); };
+    return b;
+  });
+  const more = button("+", "Add a page", addPage), used = pages() > 1 ? count(keys) - count(without(page)) : 0;   // with keys that only pressed keys of this page
+  if (pages() >= MAX_PAGES) { more.disabled = true; more.title = `The display has room for ${MAX_PAGES} pages`; }
+  const drop = button("Remove page", `Remove page ${page + 1}`, () => {
+    if (!used || drop.dataset.sure) return removePage(page);
+    drop.dataset.sure = "yes"; drop.textContent = used === 1 ? "Remove with 1 key?" : `Remove with ${used} keys?`;
+  });
+  drop.id = "drop"; drop.hidden = pages() === 1;
+  $("pages").replaceChildren(...tabs, more, drop);
+}
+
+const addPage = () => change(async () => {
+  if (pages() < MAX_PAGES && await save([...keys, ...Array(PER_PAGE).fill(null)], "")) turnTo(pages() - 1);
+}, false);
+
+const removePage = n => change(async () => {
+  if (pages() > 1 && await save(without(n), "")) {
+    moves++; current = -1; $("form").hidden = true; turnTo(Math.min(n, pages() - 1));
+  }
+});
+
+function draw() {
+  page = Math.min(page, pages() - 1);
+  drawPages();
+  $("deck").replaceChildren(...keys.slice(page * PER_PAGE, (page + 1) * PER_PAGE).map((k, at) => {
+    const i = page * PER_PAGE + at;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = k ? "key" : "key empty";
+    b.setAttribute("aria-pressed", i === current);
+    b.setAttribute("aria-label", `${label(i)}: ${k ? k.name : "empty"}`);
+    if (k?.icon) {
+      const c = blank(); b.append(c);
+      stored(k.icon).then(s => c.getContext("2d").drawImage(s, 0, 0)).catch(() => {});
+    }
+    const s = document.createElement("span"); s.textContent = k ? k.name : "+ Add"; b.append(s);
+    b.onclick = () => edit(i);
+    b.draggable = !!k;
+    b.ondragstart = e => e.dataTransfer.setData(DRAG, String(i));
+    b.ondragover = e => {
+      if ([DRAG, APP, "Files"].some(t => e.dataTransfer.types.includes(t))) { e.preventDefault(); b.classList.add("over"); }
+    };
+    b.ondragleave = () => b.classList.remove("over");
+    b.ondrop = e => {
+      e.preventDefault(); b.classList.remove("over");
+      const from = e.dataTransfer.getData(DRAG), id = e.dataTransfer.getData(APP), file = e.dataTransfer.files[0];
+      if (from) return swap(Number(from), i);
+      const app = id ? dock.find(a => a.id === id) : file && fromFinder(file.name);
+      if (app) change(() => put(app, i));
+      else if (file) edit(i, "Only installed apps can be dropped here", "bad");
+    };
+    return b;
+  }));
+}
+
+// ---- Apps from the Dock or the Finder
+
+function fromFinder(file) {   // the browser only tells the name, for example "Safari.app"
+  const name = file.normalize().replace(/\.app$/i, "").toLowerCase();
+  return /\.app$/i.test(file) && apps.find(a => a.name.normalize().toLowerCase() === name);
+}
+
+async function put(app, i) {   // only inside change()
+  const name = short(app.name), icon = await upload(await appIcon(app.id, name)), before = keys[i];
+  const next = keys.map((k, n) => n === i ? { name, action: { type: "app", value: app.id }, icon } : k);
+  if (await save(next, "")) edit(i, before ? `${name} replaces ${before.name}` : "Saved, the display shows it in a moment");
+}
+
+function showDock() {
+  $("dock").hidden = $("docktip").hidden = !dock.length;
+  $("dock").replaceChildren(...dock.map(a => {
+    const b = document.createElement("button"), c = blank();
+    b.type = "button"; b.title = a.name; b.setAttribute("aria-label", `Add ${a.name}`); b.append(c);
+    appIcon(a.id, a.name).then(s => c.getContext("2d").drawImage(s, 0, 0));
+    b.draggable = true;
+    b.ondragstart = e => { e.dataTransfer.setData(APP, a.id); e.dataTransfer.setDragImage(c, 22, 22); };
+    b.onclick = () => change(async () => {
+      const here = keys.indexOf(null, page * PER_PAGE);   // on this page first, then anywhere
+      const free = current >= 0 && !keys[current] ? current : here >= 0 ? here : keys.indexOf(null);
+      if (free >= 0) await put(a, free);
+      else edit(Math.max(current, page * PER_PAGE), "All keys are in use. Add a page, or drag the app onto the key it should replace.", "bad");
+    }, false);
+    return b;
+  }));
+}
+
+// A file dropped next to the keys would otherwise replace this page
+for (const type of ["dragover", "drop"])
+  document.addEventListener(type, e => { if (e.dataTransfer.types.includes("Files")) e.preventDefault(); });
+
+async function save(next, done) {
+  try {
+    ({ keys, version } = await json("/api/keys", { keys: next, version }));
+    draw(); say(done, "good");
+    return true;
+  } catch (e) { fail(e.message); return false; }
+}
+
+const swap = (a, b) => change(async () => {
+  if (!(a >= 0 && a < keys.length) || a === b) return;
+  const place = n => n === a + 1 ? b + 1 : n === b + 1 ? a + 1 : n;
+  const next = renumber(keys, place);
+  [next[a], next[b]] = [next[b], next[a]];
+  if (await save(next, "")) { moves++; edit(b, next[a] ? "Swapped" : "Moved"); }
+});
+
+// ---- Editing one key
+
+function show() {
+  const type = $("type").value;
+  document.querySelectorAll("[data-for]").forEach(e => e.hidden = e.dataset.for !== type);
+}
+
+async function edit(i, message = "", kind = "good") {
+  const mine = ++turn, k = keys[i], type = k?.action.type || "app", value = k?.action.value;
+  current = i; page = Math.floor(i / PER_PAGE); touchedName = !!k;
+  $("form").hidden = false;
+  $("which").textContent = label(i);
+  $("type").value = type;
+  $("app").value = type === "app" ? value ?? "" : "";
+  if (type === "app" && k && $("app").value !== value) {   // no longer installed
+    $("app").add(new Option(`${k.name} (not found)`, value)); $("app").value = value;
+  }
+  $("url").value = type === "url" ? value : "";
+  $("shortcut").value = type === "shortcut" ? value : "";
+  if (type === "media") $("media").value = value;
+  $("keys").replaceChildren(...keys.flatMap((o, n) => {
+    if (!o || n === i || o.action.type === "keys") return [];
+    const l = document.createElement("label"), c = document.createElement("input");
+    c.type = "checkbox"; c.value = n + 1; c.checked = type === "keys" && value.includes(n + 1);
+    l.append(c, `${label(n)}: ${o.name}`);
+    return [l];
+  }));
+  if (!$("keys").children.length) $("keys").textContent = "Set up some other keys first.";
+  $("name").value = k?.name || ""; $("emoji").value = ""; $("clear").hidden = !k;
+  show(); draw(); preview(null); say(message, message && kind);
+  if (k?.icon) try { const c = await stored(k.icon); if (mine === turn) preview(c); } catch {}
+}
+
+async function appIcon(id, name) {
+  try { return await picture(await (await api("/api/appicon?id=" + encodeURIComponent(id))).blob(), true); }
+  catch { return sign([...name.trim() || "?"][0].toUpperCase()); }
+}
+
+async function useAppIcon() {
+  const id = $("app").value, mine = ++turn;
+  if (!id) return;
+  const c = await appIcon(id, $("name").value);
+  if (mine === turn) preview(c);
+}
+
+function suggest(name) { if (!touchedName) $("name").value = short(name); }
+
+$("type").onchange = () => { show(); say(""); };
+$("app").onchange = () => { suggest($("app").selectedOptions[0].text); useAppIcon(); };
+$("url").onchange = () => {
+  let u = $("url").value.trim();
+  if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+  $("url").value = u;
+  try { suggest(new URL(u).hostname.replace(/^www\./, "").split(".")[0].replace(/^./, c => c.toUpperCase())); } catch {}
+};
+$("shortcut").onchange = () => suggest($("shortcut").value.trim());
+$("name").oninput = () => { touchedName = !!$("name").value; };
+$("appicon").onclick = useAppIcon;
+$("emoji").oninput = () => { const t = $("emoji").value.trim(); if (t) { turn++; preview(sign(t)); } };
+$("picture").onchange = async e => {
+  const f = e.target.files[0], mine = ++turn; e.target.value = "";
+  if (f) try { const c = await picture(f, false); if (mine === turn) preview(c); } catch { say("This picture cannot be read", "bad"); }
+};
+$("clear").onclick = () => {
+  const at = current;
+  change(async () => {
+    const next = renumber(keys, n => n === at + 1 ? 0 : n);
+    next[at] = null;
+    const more = count(keys) - count(next) - 1;   // keys that pressed nothing but this one
+    if (await save(next, "")) edit(at, more > 0 ? `The key is empty now, and so ${more === 1 ? "is 1 key" : `are ${more} keys`} that only pressed this one` : "The key is empty now");
+  });
+};
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const type = $("type").value, name = $("name").value.trim(), at = current;
+  const value = type === "keys" ? [...$("keys").querySelectorAll(":checked")].map(c => Number(c.value)) : $(type).value;
+  if (!name) { say("Please give the key a name", "bad"); $("name").focus(); return; }
+  const symbol = drawn || sign([...name][0].toUpperCase());
+  change(async () => {
+    const icon = await upload(symbol);
+    const next = keys.map((k, i) => i === at ? { name, action: { type, value }, icon } : k);
+    if (await save(next, "") && current === at) edit(at, "Saved, the display shows it in a moment");
+  });
+};
+
+async function connection() {
+  try {
+    const s = await json("/api/state");
+    $("link").textContent = s.connected ? "Display connected" : "Display not connected, your keys are saved anyway";
+    $("link").className = s.connected ? "on" : "";
+    return s;
+  } catch (e) { $("link").textContent = e.message; $("link").className = ""; }
+}
+
+(async () => {
+  const s = await connection();
+  if (s) {
+    ({ keys, version } = s);
+    try { apps = await json("/api/apps"); } catch {}
+    $("app").append(new Option("Choose an app", ""), ...apps.map(a => new Option(a.name, a.id)));
+  }
+  draw();
+  if (s) try { dock = await json("/api/dock"); showDock(); } catch {}
+  setInterval(connection, 5000);
+})();
+</script>
+</body>
+</html>

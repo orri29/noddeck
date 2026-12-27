@@ -27,7 +27,7 @@ Works with Claude Code. NodDeck is a private hobby project, not affiliated with 
 
 | Part | Details |
 |---|---|
-| Display | Guition **ESP32-4848S040**, 4 inch, 480 x 480, the version **without** the relay box on the back |
+| Display | Guition **ESP32-4848S040**, 4 inch, 480 x 480, the version **without** the relay box on the back. Sold as ESP32-4848S040C_I, for example [on AliExpress](https://www.aliexpress.com/item/1005013611434494.html) |
 | Cable | USB-C cable that carries data, not only power |
 | Computer | Mac with Claude Code 2.1.335 or newer. Windows and Linux are not supported |
 | Case | 3D printed, three parts, no supports, about 150 g of PLA. The files will be on MakerWorld, link follows |

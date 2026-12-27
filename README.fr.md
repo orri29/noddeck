@@ -27,7 +27,7 @@ Fonctionne avec Claude Code. NodDeck est un projet personnel, sans lien avec Ant
 
 | Élément | Détails |
 |---|---|
-| Écran | Guition **ESP32-4848S040**, 4 pouces, 480 x 480, la version **sans** le boîtier de relais à l'arrière |
+| Écran | Guition **ESP32-4848S040**, 4 pouces, 480 x 480, la version **sans** le boîtier de relais à l'arrière. Vendu sous le nom ESP32-4848S040C_I, par exemple [sur AliExpress](https://www.aliexpress.com/item/1005013611434494.html) |
 | Câble | Câble USB-C qui transmet les données, pas seulement le courant |
 | Ordinateur | Mac avec Claude Code 2.1.335 ou plus récent. Windows et Linux ne sont pas pris en charge |
 | Boîtier | Impression 3D, trois pièces, sans supports, environ 150 g de PLA. Les fichiers seront sur MakerWorld, lien à venir |

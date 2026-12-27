@@ -27,7 +27,7 @@ Funciona con Claude Code. NodDeck es un proyecto personal, sin relación con Ant
 
 | Pieza | Detalles |
 |---|---|
-| Pantalla | Guition **ESP32-4848S040**, 4 pulgadas, 480 x 480, la versión **sin** la caja de relés en la parte trasera |
+| Pantalla | Guition **ESP32-4848S040**, 4 pulgadas, 480 x 480, la versión **sin** la caja de relés en la parte trasera. Se vende como ESP32-4848S040C_I, por ejemplo [en AliExpress](https://www.aliexpress.com/item/1005013611434494.html) |
 | Cable | Cable USB-C que transmita datos, no solo corriente |
 | Ordenador | Mac con Claude Code 2.1.335 o más reciente. Windows y Linux no son compatibles |
 | Carcasa | Impresión 3D, tres piezas, sin soportes, unos 150 g de PLA. Los archivos estarán en MakerWorld, enlace próximamente |
